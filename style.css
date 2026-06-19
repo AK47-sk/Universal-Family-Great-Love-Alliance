@@ -591,32 +591,31 @@ body::after {
 }
 
 /* ============================================================
-   CHARACTERS - Grid (reordered: FANG YUAN first & prominent)
+   FANG YUAN - SOLO PAGE
    ============================================================ */
-.characters-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+.section-fangyuan-solo {
+  max-width: 880px;
+  padding-top: 7rem;
 }
 
-/* Fang Yuan hero card spans full width, taller */
-.character-card.card-fangyuan {
-  grid-column: 1 / -1;
+/* Fang Yuan hero card */
+.fy-hero-card {
   display: flex;
-  flex-direction: row;
+  align-items: center;
   gap: 2.5rem;
-  padding: 2.5rem 3rem;
+  padding: 3rem;
   background: linear-gradient(135deg,
     rgba(20,20,20,0.95) 0%,
     rgba(18,18,18,0.98) 40%,
     rgba(26,26,26,0.98) 100%
   );
   border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
   position: relative;
   overflow: hidden;
+  margin-bottom: 2.5rem;
 }
-
-.card-fangyuan::before {
+.fy-hero-card::before {
   content: '';
   position: absolute;
   top: 0; right: 0;
@@ -628,48 +627,135 @@ body::after {
   pointer-events: none;
 }
 
-.card-fangyuan .char-avatar {
-  width: 80px; height: 80px;
-  font-size: 2rem;
-  border-width: 2px;
+.fy-avatar-wrapper {
   flex-shrink: 0;
+  width: 120px; height: 120px;
   border-radius: 50%;
+  border: 2px solid var(--accent-pale);
+  box-shadow: 0 0 32px rgba(255,255,255,0.12);
+  overflow: hidden;
 }
-.card-fangyuan .char-avatar.has-img {
-  background: transparent;
-  border-width: 2px;
-  border-color: var(--accent-pale);
-  box-shadow: 0 0 24px rgba(255,255,255,0.1);
-}
-
-.card-fangyuan .char-name {
-  font-size: 1.6rem;
-  letter-spacing: 6px;
+.fy-avatar-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.card-fangyuan .char-title {
-  font-size: 0.9rem;
-  letter-spacing: 4px;
+.fy-hero-text { flex: 1; }
+.fy-hero-name {
+  font-family: var(--font-title); font-size: 2.4rem;
+  color: var(--accent-pale); letter-spacing: 8px;
+  margin-bottom: 0.3rem;
+}
+.fy-hero-title {
+  font-size: 0.95rem; color: var(--text-tertiary);
+  letter-spacing: 5px; margin-bottom: 0.5rem; font-weight: 300;
+}
+.fy-hero-lineage {
+  display: inline-block; font-size: 0.75rem; color: var(--accent-dim);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  padding: 2px 10px; letter-spacing: 2px; font-weight: 300;
+  margin-bottom: 1rem;
+}
+.fy-hero-quote {
+  color: var(--accent-dim); font-size: 0.88rem;
+  letter-spacing: 2px; font-style: italic; font-weight: 300;
+  line-height: 1.8;
 }
 
-.card-fangyuan .char-lineage {
-  font-size: 0.78rem;
-  margin-top: 8px;
+/* Fang Yuan full bio */
+.fy-bio-full {
+  color: var(--text-secondary); line-height: 2.2; font-size: 0.9rem;
+  font-weight: 300; padding: 0 0.5rem;
+}
+.fy-bio-full br + br { display: block; content: ''; margin-bottom: 0.6rem; }
+
+.fy-divider {
+  width: 100%; height: 1px; margin: 3rem 0;
+  background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
 }
 
-.card-fangyuan .char-bio {
-  font-size: 0.92rem;
-  line-height: 2;
-  -webkit-line-clamp: unset;
-  overflow: visible;
+/* Avatar links section within Fang Yuan page */
+.fy-avatars-section {
+  text-align: center;
+}
+.fy-avatars-title {
+  font-family: var(--font-title); font-size: 1.5rem;
+  color: var(--accent-pale); letter-spacing: 6px; margin-bottom: 0.5rem;
+}
+.fy-avatars-sub {
+  color: var(--text-tertiary); font-size: 0.78rem;
+  letter-spacing: 2px; margin-bottom: 2rem; font-weight: 300;
+}
+.fy-avatar-links {
+  display: flex; flex-direction: column; gap: 0.8rem;
+  max-width: 500px; margin: 0 auto 1.5rem;
 }
 
-.card-fangyuan .char-quote {
-  font-size: 0.95rem;
-  letter-spacing: 2px;
+.fy-avatar-link-card {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.fy-avatar-link-card:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-medium);
+  transform: translateX(4px);
 }
 
-/* Standard character card */
+.fy-link-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--accent-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-title); font-size: 1.1rem;
+  color: var(--accent-pale);
+  flex-shrink: 0;
+}
+.fy-link-info { flex: 1; text-align: left; }
+.fy-link-name {
+  font-family: var(--font-title); font-size: 1.05rem;
+  color: var(--accent-pale); letter-spacing: 3px;
+}
+.fy-link-desc {
+  font-size: 0.75rem; color: var(--text-tertiary);
+  margin-top: 2px; font-weight: 300; letter-spacing: 1px;
+}
+.fy-link-arrow {
+  color: var(--accent-dim); font-size: 1.2rem;
+  transition: transform var(--transition);
+}
+.fy-avatar-link-card:hover .fy-link-arrow {
+  transform: translateX(4px);
+  color: var(--accent-pale);
+}
+
+.fy-avatars-footnote {
+  margin-top: 1rem;
+}
+.fy-footnote-link {
+  color: var(--accent-dim); font-size: 0.8rem;
+  letter-spacing: 3px; cursor: pointer;
+  transition: color var(--transition);
+  font-weight: 300;
+}
+.fy-footnote-link:hover { color: var(--accent-pale); }
+
+/* ============================================================
+   ALLIES GRID
+   ============================================================ */
+.allies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Standard character card (allies & avatars) */
 .character-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -694,6 +780,56 @@ body::after {
   background: var(--bg-elevated);
   border-color: var(--border-medium);
 }
+
+/* ============================================================
+   AVATARS GRID
+   ============================================================ */
+.avatars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.avatar-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius); padding: 1.8rem;
+  transition: all var(--transition); cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.avatar-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n4'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n4)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  pointer-events: none;
+  z-index: 0;
+}
+.avatar-card > * { position: relative; z-index: 1; }
+.avatar-card:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-medium);
+}
+
+.avatars-back {
+  text-align: center; margin-top: 1rem;
+}
+.back-link {
+  color: var(--accent-dim); font-size: 0.8rem;
+  letter-spacing: 3px; cursor: pointer;
+  transition: color var(--transition);
+  font-weight: 300;
+}
+.back-link:hover { color: var(--accent-pale); }
+
+/* ============================================================
+   SHARED CARD ELEMENTS
+   ============================================================ */
 .char-header {
   display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;
 }
@@ -722,7 +858,8 @@ body::after {
   display: block;
 }
 
-.character-card:hover .char-avatar {
+.character-card:hover .char-avatar,
+.avatar-card:hover .char-avatar {
   border-color: var(--accent-pale);
   box-shadow: 0 0 16px rgba(255,255,255,0.08);
 }
@@ -912,20 +1049,21 @@ body::after {
   .benefits-grid { grid-template-columns: 1fr; }
   .benefit-card { padding: 2rem 1.5rem; }
 
-  .characters-grid { grid-template-columns: 1fr; }
+  .allies-grid { grid-template-columns: 1fr; }
+  .avatars-grid { grid-template-columns: 1fr; }
 
-  .character-card.card-fangyuan {
+  .fy-hero-card {
     flex-direction: column;
     gap: 1.2rem;
     padding: 2rem 1.5rem;
+    text-align: center;
   }
-
-  .card-fangyuan .char-avatar {
-    width: 56px; height: 56px; font-size: 1.4rem;
+  .fy-avatar-wrapper {
+    width: 80px; height: 80px;
   }
-  .card-fangyuan .char-avatar.has-img {
-    width: 64px; height: 64px;
-  }
+  .fy-hero-name { font-size: 1.8rem; letter-spacing: 6px; }
+  .fy-hero-quote { font-size: 0.8rem; }
+  .fy-bio-full { font-size: 0.82rem; line-height: 2; }
 
   .quote-text { font-size: 1rem; padding: 0; }
   .quote-section { padding: 2rem 0; margin-bottom: 4rem; }

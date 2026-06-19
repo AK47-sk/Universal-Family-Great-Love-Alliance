@@ -14,7 +14,9 @@
     <div class="nav-brand" onclick="switchSection('home')">天地一家大爱盟</div>
     <ul class="nav-links">
       <li><a href="#" data-section="home" class="active" onclick="switchSection('home')">首页</a></li>
-      <li><a href="#" data-section="characters" onclick="switchSection('characters')">人物志</a></li>
+      <li><a href="#" data-section="fangyuan-solo" onclick="showFangYuan()">大爱仙尊</a></li>
+      <li><a href="#" data-section="characters" onclick="switchSection('characters')">盟友</a></li>
+      <li><a href="#" data-section="avatars" onclick="switchSection('avatars')">分身</a></li>
       <li><a href="#" data-section="register" onclick="switchSection('register')">入盟注册</a></li>
     </ul>
   </div>
@@ -109,21 +111,85 @@
 
   </section>
 
-  <!-- ===== CHARACTERS ===== -->
-  <section id="section-characters" class="section">
-
-    <div class="section-header">
-      <h2 class="section-title">人物志</h2>
-      <div class="section-line"></div>
-      <p class="section-subtitle">大爱盟群英谱</p>
+  <!-- ===== FANG YUAN - Solo Page ===== -->
+  <section id="section-fangyuan" class="section section-fangyuan-solo">
+    <div class="fy-hero-card">
+      <div class="fy-avatar-wrapper">
+        <img src="1773160226195.png" alt="方源" class="fy-avatar-img">
+      </div>
+      <div class="fy-hero-text">
+        <div class="fy-hero-name">方源</div>
+        <div class="fy-hero-title">大爱仙尊</div>
+        <div class="fy-hero-lineage">炼道 · 变化道 · 力道 · 宙道 · 星道 · 智道</div>
+        <div class="fy-hero-quote">「天地一家，大爱无疆。五次蝉鸣终成尊，纵身亡爱心仍不悔。」</div>
+      </div>
     </div>
-    <div class="characters-grid" id="charactersGrid"></div>
 
+    <div class="fy-bio-full" id="fyBioFull"></div>
+
+    <div class="fy-divider"></div>
+
+    <!-- Quick links to avatars -->
+    <div class="fy-avatars-section">
+      <h3 class="fy-avatars-title">方源分身</h3>
+      <p class="fy-avatars-sub">点击下方卡片，了解方源各大分身的传奇事迹</p>
+      <div class="fy-avatar-links">
+        <div class="fy-avatar-link-card" onclick="switchSection('avatars')">
+          <div class="fy-link-avatar">柳</div>
+          <div class="fy-link-info">
+            <div class="fy-link-name">柳贯一</div>
+            <div class="fy-link-desc">蛊界第一美男子 · 逆流河之主</div>
+          </div>
+          <div class="fy-link-arrow">→</div>
+        </div>
+        <div class="fy-avatar-link-card" onclick="switchSection('avatars')">
+          <div class="fy-link-avatar">兽</div>
+          <div class="fy-link-info">
+            <div class="fy-link-name">小兽王</div>
+            <div class="fy-link-desc">三王山传奇 · 狐仙福地之主</div>
+          </div>
+          <div class="fy-link-arrow">→</div>
+        </div>
+        <div class="fy-avatar-link-card" onclick="switchSection('avatars')">
+          <div class="fy-link-avatar">古</div>
+          <div class="fy-link-info">
+            <div class="fy-link-name">古月方源</div>
+            <div class="fy-link-desc">青茅山救世主 · 丙等逆袭</div>
+          </div>
+          <div class="fy-link-arrow">→</div>
+        </div>
+      </div>
+      <p class="fy-avatars-footnote">
+        <span class="fy-footnote-link" onclick="switchSection('avatars')">查看全部分身 →</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CHARACTERS / ALLIES ===== -->
+  <section id="section-characters" class="section">
+    <div class="section-header">
+      <h2 class="section-title">盟友</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">大爱盟核心成员</p>
+    </div>
+    <div class="allies-grid" id="alliesGrid"></div>
+  </section>
+
+  <!-- ===== AVATARS ===== -->
+  <section id="section-avatars" class="section">
+    <div class="section-header">
+      <h2 class="section-title">方源分身</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">大爱仙尊的各大化身传奇</p>
+    </div>
+    <div class="avatars-grid" id="avatarsGrid"></div>
+    <div class="avatars-back">
+      <span class="back-link" onclick="showFangYuan()">← 返回大爱仙尊</span>
+    </div>
   </section>
 
   <!-- ===== REGISTER ===== -->
   <section id="section-register" class="section">
-
     <div class="section-header">
       <h2 class="section-title">入盟注册</h2>
       <div class="section-line"></div>
