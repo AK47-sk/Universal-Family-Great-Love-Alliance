@@ -94,17 +94,34 @@
       <div class="benefit-card">
         <div class="benefit-icon">Ⅰ</div>
         <div class="benefit-name">炼蛊相助</div>
-        <div class="benefit-desc">盟内炼蛊宗师亲自出手，助你炼制高阶蛊虫。<br>从一转凡蛊到八转仙蛊，应有尽有。<br>（材料自备，失败不赔）</div>
+        <div class="benefit-desc">盟内炼蛊宗师亲自出手，助你炼制高阶蛊虫。<br>从一转凡蛊到八转仙蛊，应有尽有。<br>材料自备，失败不赔</div>
       </div>
       <div class="benefit-card">
         <div class="benefit-icon">Ⅱ</div>
         <div class="benefit-name">渡劫护法</div>
-        <div class="benefit-desc">天劫降临，盟中高手为你护法。<br>渡劫成功率大幅提升，<br>（提升幅度视贡献点而定）</div>
+        <div class="benefit-desc">天劫降临，盟中高手为你护法。<br>渡劫成功率大幅提升，<br>提升幅度视贡献点而定</div>
       </div>
       <div class="benefit-card">
         <div class="benefit-icon">Ⅲ</div>
         <div class="benefit-name">贡献兑换</div>
         <div class="benefit-desc">贡献点可兑换珍稀蛊虫、仙材、福地资源。<br>多做任务多攒贡献，<br>盟主宝库中的好东西超乎你的想象。</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Home Poem -->
+    <div class="section-header">
+      <h2 class="section-title">大爱诗篇</h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">纵身亡爱心仍不悔</p>
+    </div>
+    <div class="home-poem">
+      <div class="home-poem-stanza">
+        <p>落魄谷中寒风吹，春秋蝉鸣少年归。</p>
+        <p>荡魂山处石人泪，定仙游走魔向北。</p>
+        <p>逆流河上万仙退，爱情不敌坚持泪。</p>
+        <p>宿命天成命中败，仙尊悔而我不悔。</p>
       </div>
     </div>
 
@@ -125,6 +142,30 @@
     </div>
 
     <div class="fy-bio-full" id="fyBioFull"></div>
+
+    <!-- Fang Yuan Poems -->
+    <div class="fy-poems-section">
+      <h3 class="fy-poems-title">方源诗集</h3>
+      <p class="fy-poems-sub">点击下方卡片，品读大爱仙尊的诗作</p>
+      <div class="fy-poems-links">
+        <div class="fy-poem-link-card" onclick="openPoemModal(0)">
+          <div class="fy-poem-icon">一</div>
+          <div class="fy-poem-info">
+            <div class="fy-poem-name">逆天行</div>
+            <div class="fy-poem-preview">千古地仙随风逝，昔日三王归青冢…</div>
+          </div>
+          <div class="fy-link-arrow">→</div>
+        </div>
+        <div class="fy-poem-link-card" onclick="openPoemModal(1)">
+          <div class="fy-poem-icon">二</div>
+          <div class="fy-poem-info">
+            <div class="fy-poem-name">炼天歌</div>
+            <div class="fy-poem-preview">早岁已知世事艰，仍许飞鸿荡云间…</div>
+          </div>
+          <div class="fy-link-arrow">→</div>
+        </div>
+      </div>
+    </div>
 
     <div class="fy-divider"></div>
 
@@ -259,6 +300,15 @@
 
   </section>
 
+</div>
+
+<!-- Poem Modal -->
+<div class="modal-overlay" id="poemModal">
+  <div class="modal-content poem-modal-content">
+    <button class="modal-close" onclick="closePoemModal()">✕</button>
+    <div class="modal-name" id="poemModalTitle"></div>
+    <div class="poem-body" id="poemModalBody"></div>
+  </div>
 </div>
 
 <!-- Character Detail Modal -->

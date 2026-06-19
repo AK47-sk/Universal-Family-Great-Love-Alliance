@@ -997,6 +997,99 @@ body::after {
   font-weight: 300;
 }
 
+/* ============================================================
+   FANG YUAN POEMS
+   ============================================================ */
+.fy-poems-section {
+  text-align: center;
+  margin-bottom: 0;
+}
+.fy-poems-title {
+  font-family: var(--font-title); font-size: 1.5rem;
+  color: var(--accent-pale); letter-spacing: 6px; margin-bottom: 0.5rem;
+}
+.fy-poems-sub {
+  color: var(--text-tertiary); font-size: 0.78rem;
+  letter-spacing: 2px; margin-bottom: 2rem; font-weight: 300;
+}
+.fy-poems-links {
+  display: flex; flex-direction: column; gap: 0.8rem;
+  max-width: 500px; margin: 0 auto;
+}
+
+.fy-poem-link-card {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.fy-poem-link-card:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-medium);
+  transform: translateX(4px);
+}
+.fy-poem-link-card:hover .fy-link-arrow {
+  transform: translateX(4px);
+  color: var(--accent-pale);
+}
+
+.fy-poem-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--accent-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-title); font-size: 1.1rem;
+  color: var(--accent-pale);
+  flex-shrink: 0;
+}
+.fy-poem-info { flex: 1; text-align: left; }
+.fy-poem-name {
+  font-family: var(--font-title); font-size: 1.05rem;
+  color: var(--accent-pale); letter-spacing: 3px;
+}
+.fy-poem-preview {
+  font-size: 0.75rem; color: var(--text-tertiary);
+  margin-top: 2px; font-weight: 300; letter-spacing: 1px;
+}
+
+/* Poem Modal */
+.poem-modal-content {
+  max-width: 480px;
+}
+.poem-body {
+  color: var(--text-primary);
+  line-height: 2.6;
+  font-size: 0.95rem;
+  font-family: var(--font-title);
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* ============================================================
+   HOME POEM
+   ============================================================ */
+.home-poem {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.home-poem-stanza p {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  color: var(--accent-pale);
+  letter-spacing: 2px;
+  line-height: 2.6;
+}
+
 /* ========== Responsive ========== */
 @media (max-width: 768px) {
   .nav-inner { flex-direction: column; height: auto; padding: 0.6rem 1rem; gap: 0.4rem; }

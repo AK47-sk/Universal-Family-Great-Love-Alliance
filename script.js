@@ -235,6 +235,9 @@ function closeSuccessModal() {
 document.getElementById('charModal').addEventListener('click', function(e) {
   if (e.target === this) closeCharModal();
 });
+document.getElementById('poemModal').addEventListener('click', function(e) {
+  if (e.target === this) closePoemModal();
+});
 document.getElementById('successModal').addEventListener('click', function(e) {
   if (e.target === this) closeSuccessModal();
 });
@@ -243,9 +246,45 @@ document.getElementById('successModal').addEventListener('click', function(e) {
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
     closeCharModal();
+    closePoemModal();
     closeSuccessModal();
   }
 });
+
+// ========== Poems ==========
+const fangYuanPoems = [
+  {
+    title: '逆天行',
+    content: `千古地仙随风逝，昔日三王归青冢。
+
+阳莽憾陨谁无败？卷土重来再称王。
+
+天河一挂淘龙鱼，逆天独行顾八荒。
+
+今日暂且展翼去，明朝登仙笞凤凰！`
+  },
+  {
+    title: '炼天歌',
+    content: `早岁已知世事艰，仍许飞鸿荡云间。
+
+一路寒风身如絮，命海沉浮客独行。
+
+千磨万击心铸铁，殚精竭虑铸一剑。
+
+今朝剑指叠云处，炼蛊炼人还炼天！`
+  }
+];
+
+function openPoemModal(index) {
+  const poem = fangYuanPoems[index];
+  document.getElementById('poemModalTitle').textContent = '方源 · ' + poem.title;
+  document.getElementById('poemModalBody').innerHTML = poem.content.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
+  document.getElementById('poemModal').classList.add('show');
+}
+
+function closePoemModal() {
+  document.getElementById('poemModal').classList.remove('show');
+}
 
 // ========== Init ==========
 initQuotes();
