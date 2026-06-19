@@ -900,6 +900,28 @@ body {
 /* ============================================================
    HOME POEM
    ============================================================ */
+/* ============================================================
+   HOME VIDEO
+   ============================================================ */
+.home-video {
+  max-width: 720px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-subtle);
+}
+.home-video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  outline: none;
+}
+
+/* ============================================================
+   HOME POEM
+   ============================================================ */
 .home-poem {
   max-width: 600px;
   margin: 0 auto;
