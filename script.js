@@ -10,8 +10,8 @@ const fangYuan = {
   quote: '「天地一家，大爱无疆。五次蝉鸣终成尊，纵身亡爱心仍不悔。」'
 };
 
-// ========== Allies / Team Members ==========
-const allies = [
+// ========== Fang Yuan's Avatars / Incarnations ==========
+const fangYuanAvatars = [
   {
     name: '吴帅',
     title: '大爱盟副盟主',
@@ -68,40 +68,6 @@ const allies = [
   }
 ];
 
-// ========== Fang Yuan's Avatars / Incarnations ==========
-const fangYuanAvatars = [
-  {
-    name: '柳贯一',
-    title: '蛊界第一美男子',
-    lineage: '炼道 · 变化道',
-    avatar: '柳',
-    avatarImg: null,
-    shortBio: '方源以至尊仙胎蛊脱离仙僵之身后成就的绝世容颜。不仅容貌倾世，实力更是惊天动地。以柳贯一身份行走天下，收服逆流河，参与义天山大战，名震五域。世人皆为其风姿所倾倒，却鲜有人知这副绝世容颜之下，是那位心怀大爱的仙尊本尊。',
-    fullBio: '柳贯一，方源以至尊仙胎蛊重塑肉身后的身份，被世人誉为"蛊界第一美男子"。至尊仙胎蛊乃幽魂魔尊所赐，蕴含天地至美之精华，塑出的容貌俊美无双，令无数蛊修为之倾倒。\n\n然而柳贯一绝非徒有其表。他参与两次义天山大战，力挫群敌；在逆流河之战中，他以无上毅力逆流而上，以坚持感动在场众人，最终成为逆流河之主。\n\n世人只道柳贯一风姿绝世，却不知这副容颜之下是那位以丙等之资崛起、以凡人之躯逆天的方源。他以柳贯一的身份行走天下，为摧毁宿命、创立大爱盟铺平了道路。',
-    quote: '「容颜易老，大爱长存。」'
-  },
-  {
-    name: '小兽王',
-    title: '三王山传奇',
-    lineage: '力道 · 变化道',
-    avatar: '兽',
-    avatarImg: null,
-    shortBio: '方源化名"小兽王"参与三王山大战时所用的身份。以超凡的兽力驾驭与变化手段大放异彩，实现了地灵霸龟的夙愿，赢得了风天语的爱慕。当众炼成定仙游，收服狐仙福地，让小狐仙终于有了主人。',
-    fullBio: '小兽王，方源在三王山时期所用的化名。他以这一身份参与了三王山福地之争，凭借对异兽的独特理解与力道修为，在众多竞争者中脱颖而出。\n\n在三王山，他不仅实现了地灵霸龟多年的夙愿，还赢得了天语族公主风天语的倾心爱慕。更令人震惊的是，他当众炼成了失传已久的定仙游蛊，震惊全场。\n\n离开三王山时，方源顺手收服了狐仙福地，让那座无主福地终于迎来了新主人。小狐仙从此有了依靠，不再孤苦伶仃。小兽王之名，由此成为三王山一带的传说。',
-    quote: '「兽亦有情，人当有义。」'
-  },
-  {
-    name: '古月方源',
-    title: '青茅山救世主',
-    lineage: '炼道 · 力道',
-    avatar: '古',
-    avatarImg: null,
-    shortBio: '方源在古月山寨时期的身份。以丙等资质力败甲等方正，成为全族希望。在古月一代复活之际，以血颅蛊拯救全族，击败古月一代，带领全族共生甲等资质。炼制小熊饼干赠予药乐，送百家兄弟姐妹骨肉团圆。',
-    fullBio: '古月方源，方源在青茅山古月山寨时的本名。开窍大典上，他以丙等资质横空出世，力败甲等资质的弟弟方正，一举成为全族的希望。\n\n他炼制了美味的小熊饼干赠予药乐小妹妹，让苦涩的修行路上多了一份甜蜜。当古月一代蛊仙复活、欲吞噬全族血脉之时，他以血颅蛊化解危机，击败了古月一代，并带领全族共生甲等资质。\n\n离开山寨时，他送百家兄弟姐妹骨肉团圆，在众人的感激中乘坐无足鸟潇洒离去。他还满足了张柱叔的梦想，送他去 cos 独角兽。这些看似荒诞的善举，却是他大爱之心的最初萌芽。',
-    quote: '「丙等又如何？心有大爱，天地可逆。」'
-  }
-];
-
 // ========== Quotes ==========
 const quotes = [
   { text: '「天地一家，大爱无疆。」', author: '—— 方源' },
@@ -134,7 +100,6 @@ function switchSection(section) {
   const navLink = document.querySelector(`.nav-links a[data-section="${section}"]`);
   if (navLink) navLink.classList.add('active');
 
-  if (section === 'characters') renderAllies();
   if (section === 'avatars') renderAvatars();
 }
 
@@ -193,35 +158,6 @@ function setQuote(i) {
     quoteIndex = (quoteIndex + 1) % quotes.length;
     updateQuote();
   }, 5000);
-}
-
-// ========== Allies Grid ==========
-function renderAllies() {
-  const grid = document.getElementById('alliesGrid');
-  if (!grid || grid.children.length > 0) return;
-
-  grid.innerHTML = allies.map((c, i) => `
-    <div class="character-card" onclick="openCharModalAlly(${i})">
-      <div class="char-header">
-        <div class="char-avatar">${c.avatar}</div>
-        <div class="char-info">
-          <div class="char-name">${c.name}</div>
-          <div class="char-title">${c.title}</div>
-          <div class="char-lineage">${c.lineage}</div>
-        </div>
-      </div>
-      <div class="char-bio">${c.shortBio}</div>
-      <div class="char-quote">${c.quote}</div>
-    </div>
-  `).join('');
-}
-
-function openCharModalAlly(i) {
-  const c = allies[i];
-  document.getElementById('modalName').textContent = c.name + ' · ' + c.title;
-  document.getElementById('modalMeta').textContent = '道脉：' + c.lineage;
-  document.getElementById('modalBio').innerHTML = c.fullBio.replace(/\n/g, '<br>');
-  document.getElementById('charModal').classList.add('show');
 }
 
 // ========== Avatars Grid ==========
