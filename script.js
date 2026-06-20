@@ -227,18 +227,25 @@ async function handleRegister(e) {
   e.preventDefault();
 
   const form = e.target;
-  const name = form.querySelector('input').value.trim();
-  const region = form.querySelector('select').value;
-  const realm = form.querySelectorAll('select')[1].value;
-  const gu = form.querySelectorAll('input')[1].value.trim();
+  const inputs = form.querySelectorAll('input');
+  const selects = form.querySelectorAll('select');
+  const name = inputs[0].value.trim();
+  const region = selects[0].value;
+  const realm = selects[1].value;
+  const gu = inputs[1].value.trim();
   const oath = form.querySelector('textarea').value.trim();
+  const password = inputs[2].value.trim();
 
-  if (!name || !region || !realm || !gu || !oath) {
+  if (!name || !region || !realm || !gu || !oath || !password) {
     alert('请完整填写入盟申请表。');
     return;
   }
   if (oath.length < 15) {
     alert('入盟誓言至少 15 字。');
+    return;
+  }
+  if (password.length < 6) {
+    alert('密码至少 6 位。');
     return;
   }
 
@@ -251,19 +258,26 @@ async function handleRegister(e) {
         name: name,
         region: region,
         realm: realm,
-        lineage: gu,
         oath: oath,
+        password: password,
         points: points
       }]);
 
     if (error) {
       console.error('入盟注册失败:', error);
-      alert('入盟注册失败，请稍后再试。');
+      if (error.message && error.message.includes('duplicate key value violates unique constraint')) {
+        alert('该道号已存在。');
+      } else {
+        alert('入盟注册失败，请稍后再试。');
+      }
       return;
     }
 
     document.getElementById('successPoints').textContent = points;
     document.getElementById('successModal').classList.add('show');
+
+    // 注册成功自动登录
+    loginUser(name);
 
     // 刷新首页计数器
     loadMemberCount();
@@ -278,6 +292,94 @@ function closeSuccessModal() {
   document.getElementById('registerForm').reset();
 }
 
+// ========== Auth State ==========
+let currentUser = null;
+
+function loginUser(name) {
+  currentUser = name;
+  localStorage.setItem('daai_user', name);
+  updateNavAuth();
+}
+
+function logoutUser() {
+  currentUser = null;
+  localStorage.removeItem('daai_user');
+  updateNavAuth();
+}
+
+function updateNavAuth() {
+  const authEl = document.getElementById('navAuth');
+  if (!authEl) return;
+  if (currentUser) {
+    authEl.innerHTML = `
+      <span class="nav-welcome">欢迎，${currentUser}</span>
+      <button class="nav-logout-btn" onclick="logoutUser()">退出</button>
+    `;
+  } else {
+    authEl.innerHTML = '<button class="nav-login-btn" onclick="openLoginModal()">登录</button>';
+  }
+}
+
+// ========== Login ==========
+async function handleLogin(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('loginName').value.trim();
+  const password = document.getElementById('loginPassword').value.trim();
+
+  if (!name || !password) {
+    showLoginError('请输入道号和密码。');
+    return;
+  }
+
+  try {
+    const { data, error } = await getSupabase()
+      .from('registrations')
+      .select('name, password')
+      .eq('name', name)
+      .limit(1);
+
+    if (error) {
+      showLoginError('登录失败，请稍后再试。');
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      showLoginError('道号不存在，请先注册。');
+      return;
+    }
+
+    if (data[0].password !== password) {
+      showLoginError('密码错误，请重试。');
+      return;
+    }
+
+    loginUser(name);
+    closeLoginModal();
+  } catch (err) {
+    console.error('登录出错:', err);
+    showLoginError('登录出错，请稍后再试。');
+  }
+}
+
+function showLoginError(msg) {
+  const el = document.getElementById('loginError');
+  if (el) {
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+}
+
+function openLoginModal() {
+  document.getElementById('loginError').style.display = 'none';
+  document.getElementById('loginForm').reset();
+  document.getElementById('loginModal').classList.add('show');
+}
+
+function closeLoginModal() {
+  document.getElementById('loginModal').classList.remove('show');
+}
+
 // ========== Modal Click Outside ==========
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('charModal').addEventListener('click', function(e) {
@@ -289,6 +391,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('successModal').addEventListener('click', function(e) {
     if (e.target === this) closeSuccessModal();
   });
+  document.getElementById('loginModal').addEventListener('click', function(e) {
+    if (e.target === this) closeLoginModal();
+  });
 });
 
 // ========== Keyboard ==========
@@ -297,6 +402,7 @@ document.addEventListener('keydown', function(e) {
     closeCharModal();
     closePoemModal();
     closeSuccessModal();
+    closeLoginModal();
   }
 });
 
@@ -357,6 +463,13 @@ async function loadMemberCount() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 恢复登录状态
+  const savedUser = localStorage.getItem('daai_user');
+  if (savedUser) {
+    currentUser = savedUser;
+  }
+  updateNavAuth();
+
   initQuotes();
   loadMemberCount();
 

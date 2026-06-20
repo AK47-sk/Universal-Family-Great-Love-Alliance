@@ -82,6 +82,54 @@ body {
 }
 .nav-links li a.active::after { width: 50%; }
 
+.nav-auth {
+  display: flex; align-items: center; gap: 1rem;
+  flex-shrink: 0;
+}
+
+.nav-login-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  padding: 0.35rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-weight: 400;
+}
+.nav-login-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.nav-welcome {
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.nav-logout-btn {
+  background: transparent;
+  border: 1px solid var(--text-tertiary);
+  border-radius: 20px;
+  padding: 0.35rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-weight: 400;
+}
+.nav-logout-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
 /* ============================================================
    FULLSCREEN HERO SECTION
    ============================================================ */

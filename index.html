@@ -12,12 +12,15 @@
 <nav class="navbar">
   <div class="nav-inner">
     <div class="nav-brand" onclick="switchSection('home')">天地一家大爱盟</div>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#" data-section="home" class="active" onclick="switchSection('home')">首页</a></li>
       <li><a href="#" data-section="fangyuan-solo" onclick="showFangYuan()">大爱仙尊</a></li>
       <li><a href="#" data-section="avatars" onclick="switchSection('avatars')">分身</a></li>
       <li><a href="#" data-section="register" onclick="switchSection('register')">入盟注册</a></li>
     </ul>
+    <div class="nav-auth" id="navAuth">
+      <button class="nav-login-btn" onclick="openLoginModal()">登录</button>
+    </div>
   </div>
 </nav>
 
@@ -316,6 +319,10 @@
         <label class="form-label">入盟誓言</label>
         <textarea class="form-textarea" placeholder="在此写下您对大爱盟的忠诚誓言……（不少于 15 字，盟主会亲自审阅）" required minlength="15"></textarea>
       </div>
+      <div class="form-group">
+        <label class="form-label">设置密码</label>
+        <input type="password" class="form-input" placeholder="请设置您的登录密码" required minlength="6">
+      </div>
       <button type="submit" class="submit-btn">签 订 盟 约</button>
     </form>
 
@@ -357,6 +364,27 @@
       贡献点可用于盟内资源兑换<br>最终解释权归盟主所有
     </div>
     <button class="success-close" onclick="closeSuccessModal()">知 晓</button>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="success-overlay" id="loginModal">
+  <div class="success-content">
+    <button class="modal-close" onclick="closeLoginModal()" style="position:absolute;top:1rem;right:1.2rem;">✕</button>
+    <div class="success-icon">◇</div>
+    <div class="success-title">道友请入</div>
+    <form id="loginForm" onsubmit="handleLogin(event)" style="margin-top:1.5rem;text-align:left;">
+      <div class="form-group">
+        <label class="form-label">道号 / 姓名</label>
+        <input type="text" class="form-input" id="loginName" placeholder="请输入您的道号或姓名" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">密码</label>
+        <input type="password" class="form-input" id="loginPassword" placeholder="请输入密码" required>
+      </div>
+      <div id="loginError" style="color:#c0392b;font-size:0.82rem;text-align:center;margin-bottom:0.5rem;display:none;"></div>
+      <button type="submit" class="success-close" style="width:100%;">入 盟 登 录</button>
+    </form>
   </div>
 </div>
 
