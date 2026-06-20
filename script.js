@@ -12,7 +12,7 @@ function getSupabase() {
 
 // ========== Fang Yuan - Solo ==========
 const fangYuan = {
-  name: '方源',
+  name: '古月方源',
   title: '大爱仙尊',
   lineage: '炼道 · 变化道 · 力道 · 宙道 · 星道 · 智道',
   avatar: '源',
@@ -91,12 +91,12 @@ const fangYuanAvatars = [
 
 // ========== Quotes ==========
 const quotes = [
-  { text: '「天地一家，大爱无疆。」', author: '—— 方源' },
-  { text: '「我命由我不由天，宿命已碎，众生自由。」', author: '—— 方源' },
-  { text: '「大爱不是占有，是给予每个人选择自己命运的权利。」', author: '—— 方源' },
-  { text: '「天下众生，不分正邪，不论出身，皆可入我大爱盟。」', author: '—— 方源' },
-  { text: '「五次蝉鸣终成尊，纵身亡爱心仍不悔。」', author: '—— 方源' },
-  { text: '「春秋蝉鸣，五百年前。今生今世，我为众生开自由之门。」', author: '—— 方源' },
+  { text: '「天地一家，大爱无疆。」', author: '—— 古月方源' },
+  { text: '「我命由我不由天，宿命已碎，众生自由。」', author: '—— 古月方源' },
+  { text: '「大爱不是占有，是给予每个人选择自己命运的权利。」', author: '—— 古月方源' },
+  { text: '「天下众生，不分正邪，不论出身，皆可入我大爱盟。」', author: '—— 古月方源' },
+  { text: '「五次蝉鸣终成尊，纵身亡爱心仍不悔。」', author: '—— 古月方源' },
+  { text: '「春秋蝉鸣，五百年前。今生今世，我为众生开自由之门。」', author: '—— 古月方源' },
 ];
 
 // ========== Section Switching ==========
@@ -236,14 +236,24 @@ async function handleRegister(e) {
   const oath = form.querySelector('textarea').value.trim();
   const password = inputs[2].value.trim();
 
-  if (!name || !region || !realm || !gu || !oath || !password) {
+  if (!name || !region || !realm || !gu || !password) {
     alert('请完整填写入盟申请表。');
     return;
   }
-  if (oath.length < 15) {
-    alert('入盟誓言至少 15 字。');
+
+  const forbiddenNames = [
+    '方源', '古月方源', '大爱仙尊', '炼天魔尊',
+    '战部渡', '吴帅', '气海老祖', '何春秋', '梦求真', '房睇长', '李小白',
+    '白凝冰', '凤金煌', '谢晗沫', '沈翠', '方正', '药乐',
+    '古月一代', '张柱叔', '商心慈', '小兽王', '地灵霸龟', '葛瑶', '常山阴',
+    '柳贯一', '幽魂魔尊', '龙公', '乐土仙尊',
+    '巨阳仙尊', '星宿仙尊', '狂蛮魔尊', '红莲魔尊', '元始仙尊', '盗天魔尊', '元莲仙尊'
+  ];
+  if (forbiddenNames.includes(name)) {
+    alert('该道号已被大爱盟供奉，不可注册');
     return;
   }
+
   if (password.length < 6) {
     alert('密码至少 6 位。');
     return;
@@ -432,7 +442,7 @@ const fangYuanPoems = [
 
 function openPoemModal(index) {
   const poem = fangYuanPoems[index];
-  document.getElementById('poemModalTitle').textContent = '方源 · ' + poem.title;
+  document.getElementById('poemModalTitle').textContent = '古月方源 · ' + poem.title;
   document.getElementById('poemModalBody').innerHTML = poem.content.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
   document.getElementById('poemModal').classList.add('show');
 }

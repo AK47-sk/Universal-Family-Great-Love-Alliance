@@ -328,9 +328,21 @@ body {
   font-size: 0.95rem;
   letter-spacing: 4px;
   color: var(--accent);
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   animation: heroTitleIn 1.2s ease-out 0.3s both;
   font-weight: 400;
+}
+
+.hero-creed {
+  font-family: var(--font-title);
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  letter-spacing: 3px;
+  line-height: 2;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  animation: heroTitleIn 1.2s ease-out 0.4s both;
+  font-weight: 400;
+  opacity: 0.85;
 }
 
 .hero-cta {
