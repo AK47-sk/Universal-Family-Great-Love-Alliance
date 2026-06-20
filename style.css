@@ -271,8 +271,18 @@ body {
   letter-spacing: 8px;
   color: var(--text-secondary);
   font-weight: 400;
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
   animation: heroTitleIn 1.2s ease-out 0.2s both;
+}
+
+.hero-member-count {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  letter-spacing: 4px;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  animation: heroTitleIn 1.2s ease-out 0.3s both;
+  font-weight: 400;
 }
 
 .hero-cta {

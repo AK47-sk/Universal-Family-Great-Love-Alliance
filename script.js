@@ -1,3 +1,15 @@
+// ========== Supabase Init ==========
+const SUPABASE_URL = 'https://aknughdjwgrakcmzzeaa.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_LI2hAlddsmeuaYjP1Fvn_A_WSaUVfdl';
+let supabaseClient = null;
+
+function getSupabase() {
+  if (!supabaseClient) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+  return supabaseClient;
+}
+
 // ========== Fang Yuan - Solo ==========
 const fangYuan = {
   name: '方源',
@@ -211,7 +223,7 @@ function closeCharModal() {
 }
 
 // ========== Register ==========
-function handleRegister(e) {
+async function handleRegister(e) {
   e.preventDefault();
 
   const form = e.target;
@@ -231,8 +243,34 @@ function handleRegister(e) {
   }
 
   const points = Math.floor(Math.random() * 9000) + 1000;
-  document.getElementById('successPoints').textContent = points;
-  document.getElementById('successModal').classList.add('show');
+
+  try {
+    const { error } = await getSupabase()
+      .from('registrations')
+      .insert([{
+        name: name,
+        region: region,
+        realm: realm,
+        lineage: gu,
+        oath: oath,
+        points: points
+      }]);
+
+    if (error) {
+      console.error('入盟注册失败:', error);
+      alert('入盟注册失败，请稍后再试。');
+      return;
+    }
+
+    document.getElementById('successPoints').textContent = points;
+    document.getElementById('successModal').classList.add('show');
+
+    // 刷新首页计数器
+    loadMemberCount();
+  } catch (err) {
+    console.error('入盟注册出错:', err);
+    alert('入盟注册出错，请稍后再试。');
+  }
 }
 
 function closeSuccessModal() {
@@ -241,14 +279,16 @@ function closeSuccessModal() {
 }
 
 // ========== Modal Click Outside ==========
-document.getElementById('charModal').addEventListener('click', function(e) {
-  if (e.target === this) closeCharModal();
-});
-document.getElementById('poemModal').addEventListener('click', function(e) {
-  if (e.target === this) closePoemModal();
-});
-document.getElementById('successModal').addEventListener('click', function(e) {
-  if (e.target === this) closeSuccessModal();
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('charModal').addEventListener('click', function(e) {
+    if (e.target === this) closeCharModal();
+  });
+  document.getElementById('poemModal').addEventListener('click', function(e) {
+    if (e.target === this) closePoemModal();
+  });
+  document.getElementById('successModal').addEventListener('click', function(e) {
+    if (e.target === this) closeSuccessModal();
+  });
 });
 
 // ========== Keyboard ==========
@@ -296,12 +336,33 @@ function closePoemModal() {
 }
 
 // ========== Init ==========
-initQuotes();
+async function loadMemberCount() {
+  try {
+    const { count, error } = await getSupabase()
+      .from('registrations')
+      .select('*', { count: 'exact', head: true });
 
-// Render Fang Yuan bio into his solo page
-(function initFangYuanPage() {
+    if (error) {
+      console.error('加载成员数量失败:', error);
+      return;
+    }
+
+    const el = document.getElementById('memberCount');
+    if (el) {
+      el.textContent = `已有 ${count ?? 0} 位道友入盟`;
+    }
+  } catch (err) {
+    console.error('加载成员数量出错:', err);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initQuotes();
+  loadMemberCount();
+
+  // Render Fang Yuan bio into his solo page
   const bioEl = document.getElementById('fyBioFull');
   if (bioEl) {
     bioEl.innerHTML = fangYuan.fullBio.replace(/\n/g, '<br>');
   }
-})();
+});
